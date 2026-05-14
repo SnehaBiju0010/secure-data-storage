@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | Secure Notes</title>
+    <style>
+        body {
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        a {
+            text-decoration: none;
+            color: #667eea;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Login 🔐</h2>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+  <form method="POST" autocomplete="off">
+
+    <input type="email" name="email" placeholder="Email" required>
+
+    <input type="password" name="password" placeholder="Enter Password" autocomplete="new-password" required>
+
+    <button type="submit">Login</button>
+
+</form>
+
+<p>First time? <a href="{{ url_for('signup') }}">Create account</a></p>
+
+
+    </div>
+</body>
+</html>

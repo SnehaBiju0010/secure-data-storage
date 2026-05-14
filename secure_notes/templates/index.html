@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Notes Toolkit</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .logout-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    text-decoration: none;
+    background: #ff4d4d;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background: #e60000;
+}
+
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            width: 420px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        textarea, input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #cccccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #007bff;
+            color: white;
+        }
+
+        .output {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-radius: 5px;
+            word-wrap: break-word;
+        }
+      
+    </style>
+</head>
+
+<body>
+    <a href="/logout" class="logout-btn">Logout</a>
+    <div class="container">
+        <div class="icon">🔐</div>
+        <h2>Secure Notes Toolkit</h2>
+
+      <form method="POST" autocomplete="off">
+    <textarea name="text" placeholder="Enter text" required></textarea>
+
+    <select name="cipher">
+        <option value="caesar">Caesar Cipher</option>
+        <option value="vigenere">Vigenère Cipher</option>
+    </select>
+
+    <button name="action" value="encrypt">Encrypt</button>
+
+    <button name="action" value="decrypt" style="margin-top:8px; background-color:#28a745;">
+        Decrypt
+    </button>
+</form>
+
+<br>
+
+<a href="/history">
+    <button type="button">View History</button>
+</a>
+
+<a href="/cipher_tool">
+<button type="button">Cipher Tool</button>
+</a>
+
+<a href="/file_tool">
+    <button>File Encryption Tool</button>
+</a>
+
+
+<br><br>
+{% if output %}
+<div class="output">
+    <strong>Output:</strong><br>
+    <p id="output">{{ output }}</p>
+
+<button onclick="copyText()" style="margin-top:10px;">Copy</button></div>
+
+{% elif error %}
+<div class="output" style="color:red;">
+    {{ error }}
+</div>
+{% endif %}
+
+<script>
+function copyText() {
+    let text = document.getElementById("output").innerText;
+
+    navigator.clipboard.writeText(text).then(function() {
+        alert("Copied to clipboard!");
+    }).catch(function(err) {
+        alert("Failed to copy text");
+    });
+}
+</script>
+</body>
+</html>

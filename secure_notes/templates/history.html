@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Encryption History</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f6f9;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+width:800px;
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th, td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#007bff;
+color:white;
+}
+
+tr:hover{
+background:#f2f2f2;
+}
+
+.back-btn{
+display:block;
+width:120px;
+margin:20px auto 0;
+padding:10px;
+background:#28a745;
+color:white;
+text-align:center;
+text-decoration:none;
+border-radius:5px;
+}
+
+.back-btn:hover{
+background:#218838;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔐 Encryption History</h2>
+
+<table>
+
+<tr>
+<th>Cipher</th>
+<th>Result</th>
+<th>       </th>
+<th>Time</th>
+<th>Export</th>
+</tr>
+
+{% for note in notes %}
+<tr>
+
+<td>{{ note.cipher }}</td>
+
+<td>{{ note.encrypted_text }}</td>
+<td>
+<form method="POST" autocomplete="off">
+<input type="hidden" name="text" value="{{ note.encrypted_text }}">
+<input type="hidden" name="cipher" value="{{ note.cipher }}">
+<button type="submit">Decrypt</button>
+</form>
+</td>
+
+<td>{{ note.created_at }}</td>
+
+<td>
+<a href="/export_note/{{ note.id }}">
+<button>Export</button>
+</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% if output %}
+<div style="margin-top:30px; padding:15px; background:#eef6ff; border-radius:8px;">
+<strong>Decrypted Text:</strong>
+<p style="font-size:18px;">{{ output }}</p>
+</div>
+{% endif %}
+
+{% if error %}
+<div style="margin-top:30px; color:red;">
+{{ error }}
+</div>
+{% endif %}
+
+<div style="text-align:center; margin-top:20px;">
+
+<a href="/export"
+style="padding:10px 15px; background:#007bff; color:white; text-decoration:none; border-radius:5px; margin-right:10px;">
+Export CSV
+</a>
+
+<a href="/clear_history"
+style="padding:10px 15px; background:#dc3545; color:white; text-decoration:none; border-radius:5px; margin-right:10px;">
+Clear History
+</a>
+
+<a href="/app"
+style="padding:10px 15px; background:#28a745; color:white; text-decoration:none; border-radius:5px;">
+Back
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

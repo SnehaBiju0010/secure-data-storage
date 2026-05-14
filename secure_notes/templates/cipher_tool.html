@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cipher Tool</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Cipher Tool (Manual Encryption / Decryption)</h2>
+
+<form method="POST">
+
+<textarea name="text" placeholder="Enter text" required></textarea>
+
+<select name="cipher">
+<option value="caesar">Caesar Cipher</option>
+<option value="vigenere">Vigenere Cipher</option>
+</select>
+
+<input type="text" name="key" id="keyInput" placeholder="Enter Key" required>
+
+<small id="keyHint" style="color:gray; font-size:12px;">
+    Caesar → numbers | Vigenère → letters
+</small>
+<script>
+const cipherSelect = document.querySelector('select[name="cipher"]');
+const keyInput = document.getElementById('keyInput');
+const keyHint = document.getElementById('keyHint');
+
+function updateUI() {
+    if (cipherSelect.value === "caesar") {
+        keyInput.placeholder = "Enter number (e.g., 3)";
+        keyHint.innerText = "Caesar cipher requires a numeric key";
+    } else {
+        keyInput.placeholder = "Enter letters (e.g., KEY)";
+        keyHint.innerText = "Vigenère cipher requires alphabetic key";
+    }
+}
+
+cipherSelect.addEventListener("change", updateUI);
+
+// run once when page loads
+updateUI();
+</script>
+<div class="buttons">
+<button class="encrypt" name="action" value="encrypt">Encrypt</button>
+<button class="decrypt" name="action" value="decrypt">Decrypt</button>
+
+</div>
+
+</form>
+<a href="/app">
+    <button type="button">⬅ Back to Main Page</button>
+</a>
+
+{% if output %}
+
+<div class="result">
+<h3>Result:</h3>
+<p>{{ output }}</p>
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
